@@ -4,18 +4,22 @@ describe PlacesController do
 
   it "should render the index page" do
     get :index
-    response.should render_template("index")
+    expect(response).to render_template("index")
   end
 
   it "should render address" do
-    get :geocode, :q => "test"
-    response.should render_template("geocode")
+    # Stubbed so that the specs don't depend on a live geocoding service
+    result = double(:latitude => 40.4, :longitude => -3.7)
+    allow(Geocoder).to receive(:search).with("test").and_return([result])
+    get :geocode, :params => { :q => "test" }
+    expect(response).to render_template("geocode")
   end
 
   it "should not render en empty request" do
-    get :geocode, :q => ""
-    response.should_not render_template("geocode")
-    response.should redirect_to("/")
+    allow(Geocoder).to receive(:search).with("").and_return([])
+    get :geocode, :params => { :q => "" }
+    expect(response).not_to render_template("geocode")
+    expect(response).to redirect_to("/")
   end
 
 end

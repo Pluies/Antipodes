@@ -2,17 +2,14 @@ Antipodes::Application.configure do
   # Settings specified here will take precedence over those in config/application.rb
 
   # Code is not reloaded between requests
-  config.cache_classes = true
+  config.enable_reloading = false
 
   # Full error reports are disabled and caching is turned on
   config.consider_all_requests_local       = false
   config.action_controller.perform_caching = true
 
   # Rails's static asset server
-  config.serve_static_files = true
-
-  # Compress JavaScripts and CSS
-  config.assets.compress = true
+  config.public_file_server.enabled = true
 
   # Don't fallback to assets pipeline if a precompiled asset is missed
   config.assets.compile = false
