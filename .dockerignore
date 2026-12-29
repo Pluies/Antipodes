@@ -1,2 +1,19 @@
-Dockerfile
+# Secrets: never bake these into the (public) image
+config/master.key
+config/credentials/*.key
+.env*
+
+# Local state; the production database is created and seeded during the build
+db/*.sqlite3*
+log/*
 tmp
+
+# Not needed at runtime
+.git
+.github
+.gitignore
+.bundle
+.dockerignore
+Dockerfile
+spec
+**/.DS_Store

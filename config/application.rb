@@ -11,6 +11,12 @@ end
 
 module Antipodes
   class Application < Rails::Application
+    config.load_defaults 8.1
+
+    # db/sql/countries.sql uses double-quoted string literals, which SQLite
+    # rejects in strict mode (the default since Rails 7.1).
+    config.active_record.sqlite3_adapter_strict_strings_by_default = false
+
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration should go into files in config/initializers
     # -- all .rb files in that directory are automatically loaded.
